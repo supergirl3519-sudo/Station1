@@ -1,0 +1,618 @@
+ body {
+        font-family: 'Nunito', sans-serif;
+        background-color: #E8F5E9;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 700px;
+        width: 100%;
+        background: white;
+        border-radius: 30px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        overflow: hidden;
+    }
+
+    .header {
+        background-color: #FF9800;
+        padding: 40px 30px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+        animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 0.5; }
+        50% { transform: scale(1.1); opacity: 0.8; }
+    }
+
+    .header h1 {
+        color: white;
+        font-size: 2.2em;
+        font-weight: 900;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        position: relative;
+        z-index: 1;
+    }
+
+    .header .subtitle {
+        color: #E8F5E9;
+        font-size: 1.1em;
+        margin-top: 10px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .progress-bar {
+        height: 8px;
+        background: #E0E0E0;
+        position: relative;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background-color: #4CAF50;
+        border-radius: 0 4px 4px 0;
+        transition: width 0.5s ease;
+        width: 0%;
+    }
+
+    .quiz-content {
+        padding: 30px;
+    }
+
+    .question-card {
+        display: none;
+        animation: fadeIn 0.5s ease;
+    }
+
+    .question-card.active {
+        display: block;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .question-number {
+        display: inline-block;
+        background-color: #03A9F4;
+        color: white;
+        padding: 8px 20px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 0.9em;
+        margin-bottom: 15px;
+    }
+
+    .question-text {
+        font-size: 1.3em;
+        color: #333;
+        margin-bottom: 25px;
+        font-weight: 700;
+        line-height: 1.4;
+    }
+
+    .answers {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .answer-btn {
+        padding: 18px 20px;
+        border: 3px solid #E0E0E0;
+        border-radius: 16px;
+        background: white;
+        cursor: pointer;
+        font-size: 1.1em;
+        font-family: 'Nunito', sans-serif;
+        font-weight: 700;
+        text-align: left;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .answer-btn:hover {
+        border-color: #FF9800;
+        background-color: #FFF3E0;
+        transform: translateX(5px);
+    }
+
+    .answer-btn .letter {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: 36px;
+        height: 36px;
+        background-color: #03A9F4;
+        color: white;
+        border-radius: 50%;
+        font-weight: 900;
+        font-size: 1em;
+        flex-shrink: 0;
+    }
+
+    .answer-btn.correct {
+        border-color: #4CAF50;
+        background-color: #E8F5E9;
+        color: #2E7D32;
+    }
+
+    .answer-btn.correct .letter {
+        background-color: #4CAF50;
+    }
+
+    .answer-btn.wrong {
+        border-color: #F44336;
+        background-color: #FFEBEE;
+        color: #C62828;
+    }
+
+    .answer-btn.wrong .letter {
+20:34
+background-color: #F44336;
+    }
+
+    .answer-btn.disabled {
+        pointer-events: none;
+        opacity: 0.7;
+    }
+
+    .feedback {
+        margin-top: 20px;
+        padding: 15px 20px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 1.1em;
+        display: none;
+        animation: slideIn 0.3s ease;
+    }
+
+    .feedback.show {
+        display: block;
+    }
+
+    .feedback.correct-msg {
+        background-color: #E8F5E9;
+        color: #2E7D32;
+        border-left: 5px solid #4CAF50;
+    }
+
+    .feedback.wrong-msg {
+        background-color: #FFEBEE;
+        color: #C62828;
+        border-left: 5px solid #F44336;
+    }
+
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .next-btn {
+        margin-top: 20px;
+        padding: 15px 40px;
+        background-color: #FF9800;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        font-size: 1.2em;
+        font-weight: 900;
+        font-family: 'Nunito', sans-serif;
+        cursor: pointer;
+        display: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(255,152,0,0.4);
+    }
+
+    .next-btn.show {
+        display: inline-block;
+    }
+
+    .next-btn:hover {
+        background-color: #F57C00;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255,152,0,0.5);
+    }
+
+    .results-screen {
+        display: none;
+        text-align: center;
+        padding: 40px 30px;
+        animation: fadeIn 0.6s ease;
+    }
+
+    .results-screen.active {
+        display: block;
+    }
+
+    .trophy {
+        font-size: 5em;
+        margin-bottom: 20px;
+        animation: bounce 1s ease infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+    }
+
+    .result-title {
+        font-size: 2em;
+        color: #FF9800;
+        font-weight: 900;
+        margin-bottom: 10px;
+    }
+
+    .result-score {
+        font-size: 4em;
+        color: #4CAF50;
+        font-weight: 900;
+        margin: 20px 0;
+    }
+
+    .result-message {
+        font-size: 1.3em;
+        color: #555;
+        margin-bottom: 30px;
+        line-height: 1.5;
+    }
+
+    .restart-btn {
+        padding: 18px 50px;
+        background-color: #03A9F4;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        font-size: 1.2em;
+        font-weight: 900;
+        font-family: 'Nunito', sans-serif;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(3,169,244,0.4);
+    }
+
+    .restart-btn:hover {
+        background-color: #0288D1;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(3,169,244,0.5);
+    }
+
+    .stars {
+        margin: 20px 0;
+        font-size: 2.5em;
+    }
+
+    #confetti-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1000;
+    }
+
+    .footer-info {
+        text-align: center;
+        padding: 20px;
+        background-color: #F5F5F5;
+        color: #888;
+        font-size: 0.9em;
+    }
+</style>
+
+<div class="container">
+    <div class="header">
+        <h1>🦡  Дикий хорёк</h1>
+        <p class="subtitle">Интерактивный тест для юных хорьков!</p>
+    </div>
+    
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    
+    <div class="quiz-content" id="quizContent"></div>
+    
+    <div class="results-screen" id="resultsScreen">
+        <div class="trophy">🏆</div>
+        <div class="result-title">Тест завершён!</div>
+        <div class="stars" id="stars"></div>
+        <div class="result-score"><span id="scoreNum">0</span> / <span id="totalNum">7</span></div>
+        <div class="result-message" id="resultMessage"></div>
+        <button class="restart-btn" onclick="restartQuiz()">🔄  Пройти ещё раз</button>
+    </div>
+20:34
+<div class="footer-info">
+        Лагерь «Дикий хорёк» — лучшее лето твоей жизни! 🌲 
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            question: "Как называется наш лагерь?",
+            answers: [
+                { letter: "А", text: "«Дикая Белочка»", correct: false },
+                { letter: "Б", text: "«Дикий Хорёк»", correct: true },
+                { letter: "В", text: "«Дикие Ёжики»", correct: false },
+                { letter: "Г", text: "«Дикие дети»", correct: false }
+            ]
+        },
+        {
+            question: "Где в лагере дети принимают пищу три раза в день?",
+            answers: [
+                { letter: "А", text: "В спортзале", correct: false },
+                { letter: "Б", text: "В медпункте", correct: false },
+                { letter: "В", text: "В столовой", correct: true },
+                { letter: "Г", text: "В душевой", correct: false }
+            ]
+        },
+        {
+            question: "Какой режимный момент в лагере наступает сразу после обеда?",
+            answers: [
+                { letter: "А", text: "Тихий час", correct: true },
+                { letter: "Б", text: "Спортивная площадка", correct: false },
+                { letter: "В", text: "Кружки", correct: false },
+                { letter: "Г", text: "Дискотека", correct: false }
+            ]
+        },
+        {
+            question: "Какой цвет имеет флаг нашего лагеря?",
+            answers: [
+                { letter: "А", text: "Красно-синий", correct: false },
+                { letter: "Б", text: "Зелёно-жёлтый", correct: false },
+                { letter: "В", text: "Белый", correct: false },
+                { letter: "Г", text: "Оранжевый", correct: true }
+            ]
+        },
+        {
+            question: "Куда нужно обращаться, если порезал палец или заболел живот?",
+            answers: [
+                { letter: "А", text: "К директору", correct: false },
+                { letter: "Б", text: "В медпункт", correct: true },
+                { letter: "В", text: "К повару", correct: false },
+                { letter: "Г", text: "К старшему вожатому", correct: false }
+            ]
+        },
+        {
+            question: "Сколько раз в день в лагере подаётся еда?",
+            answers: [
+                { letter: "А", text: "2 раза", correct: false },
+                { letter: "Б", text: "3 раза", correct: true },
+                { letter: "В", text: "4 раза", correct: false },
+                { letter: "Г", text: "5 раз", correct: false }
+            ]
+        },
+        {
+            question: "Как называется место, где проходят утреннюю зарядку и вечерние мероприятия?",
+            answers: [
+                { letter: "А", text: "Спортплощадка / Площадка", correct: true },
+                { letter: "Б", text: "Библиотека", correct: false },
+                { letter: "В", text: "Компьютерный класс", correct: false },
+                { letter: "Г", text: "Столовая", correct: false }
+            ]
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    function initQuiz() {
+        const quizContent = document.getElementById('quizContent');
+        quizContent.innerHTML = '';
+        
+        questions.forEach((q, index) => {
+            const card = document.createElement('div');
+            card.className = `question-card ${index === 0 ? 'active' : ''}`;
+            card.id = `question-${index}`;
+            
+            let answersHTML = '';
+            q.answers.forEach((ans, ansIndex) => {
+                answersHTML += `
+                    <button class="answer-btn" onclick="checkAnswer(${index}, ${ansIndex}, this)">
+                        <span class="letter">${ans.letter}</span>
+                        <span>${ans.text}</span>
+                    </button>
+                `;
+            });
+            
+            card.innerHTML = `
+20:34
+<div class="question-number">Вопрос ${index + 1} из ${questions.length}</div>
+                <div class="question-text">${q.question}</div>
+                <div class="answers">
+                    ${answersHTML}
+                </div>
+                <div class="feedback" id="feedback-${index}"></div>
+                <button class="next-btn" id="nextBtn-${index}" onclick="nextQuestion()">${index === questions.length - 1 ? '🎉  Узнать результат!' : 'Следующий вопрос →'}</button>
+            `;
+            
+            quizContent.appendChild(card);
+        });
+        
+        updateProgress();
+    }
+
+    function updateProgress() {
+        const percent = (currentQuestion / questions.length) * 100;
+        document.getElementById('progressFill').style.width = percent + '%';
+    }
+
+    function checkAnswer(qIndex, aIndex, btn) {
+        if (answered) return;
+        answered = true;
+        
+        const question = questions[qIndex];
+        const isCorrect = question.answers[aIndex].correct;
+        const feedback = document.getElementById(`feedback-${qIndex}`);
+        const nextBtn = document.getElementById(`nextBtn-${qIndex}`);
+        
+        const allBtns = document.querySelectorAll(`#question-${qIndex} .answer-btn`);
+        allBtns.forEach(b => b.classList.add('disabled'));
+        
+        if (isCorrect) {
+            btn.classList.add('correct');
+            feedback.className = 'feedback correct-msg show';
+            feedback.innerHTML = '✅ Правильно! Отлично знаешь лагерь!';
+            score++;
+        } else {
+            btn.classList.add('wrong');
+            feedback.className = 'feedback wrong-msg show';
+            feedback.innerHTML = '❌ Неправильно. Правильный ответ выделен зелёным!';
+            
+            allBtns.forEach((b, i) => {
+                if (question.answers[i].correct) {
+                    b.classList.add('correct');
+                }
+            });
+        }
+        
+        nextBtn.classList.add('show');
+    }
+
+    function nextQuestion() {
+        document.getElementById(`question-${currentQuestion}`).classList.remove('active');
+        currentQuestion++;
+        
+        if (currentQuestion >= questions.length) {
+            showResults();
+        } else {
+            document.getElementById(`question-${currentQuestion}`).classList.add('active');
+            answered = false;
+            updateProgress();
+        }
+    }
+
+    function showResults() {
+        updateProgress();
+        document.getElementById('quizContent').style.display = 'none';
+        document.getElementById('resultsScreen').classList.add('active');
+        
+        document.getElementById('scoreNum').textContent = score;
+        document.getElementById('totalNum').textContent = questions.length;
+        
+        const percentage = (score / questions.length) * 100;
+        let stars = '';
+        let message = '';
+        
+        if (percentage === 100) {
+            stars = '⭐⭐⭐';
+            message = 'Великолепно! Ты настоящий эксперт лагеря «Дикий хорёк»! 🦡 🎉 ';
+            startConfetti();
+        } else if (percentage >= 70) {
+            stars = '⭐⭐';
+            message = 'Отличный результат! Ты хорошо знаешь свой лагерь! 👍';
+            startConfetti();
+        } else if (percentage >= 40) {
+            stars = '⭐';
+            message = 'Неплохо, но есть к чему стремиться! Попробуй ещё раз! 💪 ';
+        } else {
+            stars = '💭 ';
+            message = 'Похоже, тебе стоит побольше узнать о лагере! Попробуй снова! 🌲 ';
+        }
+        
+        document.getElementById('stars').textContent = stars;
+        document.getElementById('resultMessage').textContent = message;
+    }
+
+    function restartQuiz() {
+        currentQuestion = 0;
+        score = 0;
+        answered = false;
+        document.getElementById('quizContent').style.display = 'block';
+        document.getElementById('resultsScreen').classList.remove('active');
+        initQuiz();
+        stopConfetti();
+    }
+20:34
+let confettiActive = false;
+    let animationId = null;
+    
+    function startConfetti() {
+        confettiActive = true;
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const colors = ['#FF9800', '#4CAF50', '#03A9F4', '#FFEB3B', '#E91E63', '#9C27B0'];
+        const particles = [];
+        
+        for (let i = 0; i < 150; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height - canvas.height,
+                size: Math.random() * 10 + 5,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                speed: Math.random() * 3 + 2,
+                angle: Math.random() * 360,
+                spin: Math.random() * 10 - 5
+            });
+        }
+        
+        function animate() {
+            if (!confettiActive) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach(p => {
+                p.y += p.speed;
+                p.angle += p.spin;
+                
+                if (p.y > canvas.height) {
+                    p.y = -20;
+                    p.x = Math.random() * canvas.width;
+                }
+                
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.angle * Math.PI / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+                ctx.restore();
+            });
+            
+            animationId = requestAnimationFrame(animate);
+        }
+        
+        animate();
+    }
+    
+    function stopConfetti() {
+        confettiActive = false;
+        if (animationId) cancelAnimationFrame(animationId);
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    
+    window.addEventListener('resize', () => {
+        const canvas = document.getElementById('confetti-canvas');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+
+    initQuiz();
+</script>
+
+Также файл можно скачать напрямую: dikiy_horek_quiz.html sandbox:///mnt/agents/output/dikiy_horek_quiz.html
