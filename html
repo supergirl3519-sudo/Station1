@@ -1,10 +1,9 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Тест лагеря «Дикий хорёк»</title>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <title>СТОП Буллинг — Инструкция по защите детей</title>
     <style>
         * {
             margin: 0;
@@ -12,625 +11,632 @@
             box-sizing: border-box;
         }
 
-        body {
-            font-family: 'Nunito', sans-serif;
-            background-color: #E8F5E9;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
+        :root {
+            --primary: #2563eb;
+            --danger: #dc2626;
+            --warning: #f59e0b;
+            --success: #16a34a;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --text: #334155;
+            --border: #e2e8f0;
         }
 
-        .container {
-            max-width: 700px;
-            width: 100%;
-            background: white;
-            border-radius: 30px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
-            overflow: hidden;
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--light);
         }
 
         .header {
-            background-color: #FF9800;
-            padding: 40px 30px;
+            background: var(--dark);
+            color: white;
+            padding: 2rem 1rem;
             text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .header::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
-            animation: pulse 4s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 0.5; }
-            50% { transform: scale(1.1); opacity: 0.8; }
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
 
         .header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .emergency {
+            background: var(--danger);
             color: white;
-            font-size: 2.2em;
-            font-weight: 900;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
-            position: relative;
-            z-index: 1;
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
         }
 
-        .header .subtitle {
-            color: #E8F5E9;
-            font-size: 1.1em;
-            margin-top: 10px;
-            position: relative;
-            z-index: 1;
+        .emergency a {
+            color: white;
+            text-decoration: underline;
+            font-weight: 700;
         }
 
-        .progress-bar {
-            height: 8px;
-            background: #E0E0E0;
-            position: relative;
+        .nav {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 1rem;
+            position: sticky;
+            top: 120px;
+            z-index: 99;
         }
 
-        .progress-fill {
-            height: 100%;
-            background-color: #4CAF50;
-            border-radius: 0 4px 4px 0;
-            transition: width 0.5s ease;
-            width: 0%;
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
         }
 
-        .quiz-content {
-            padding: 30px;
+        .nav-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--border);
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            color: var(--text);
         }
 
-        .question-card {
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .section {
             display: none;
-            animation: fadeIn 0.5s ease;
+            animation: fadeIn 0.3s ease;
         }
 
-        .question-card.active {
+        .section.active {
             display: block;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .question-number {
-            display: inline-block;
-            background-color: #03A9F4;
-            color: white;
-            padding: 8px 20px;
-            border-radius: 20px;
-            font-weight: 700;
-            font-size: 0.9em;
-            margin-bottom: 15px;
+        .section-title {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--primary);
         }
 
-        .question-text {
-            font-size: 1.3em;
-            color: #333;
-            margin-bottom: 25px;
-            font-weight: 700;
-            line-height: 1.4;
-        }
-
-        .answers {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .answer-btn {
-            padding: 18px 20px;
-            border: 3px solid #E0E0E0;
-            border-radius: 16px;
+        .card {
             background: white;
-            cursor: pointer;
-            font-size: 1.1em;
-            font-family: 'Nunito', sans-serif;
-            font-weight: 700;
-            text-align: left;
-            transition: all 0.3s ease;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--primary);
+        }
+
+        .card.danger { border-left-color: var(--danger); }
+        .card.warning { border-left-color: var(--warning); }
+        .card.success { border-left-color: var(--success); }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 0.5rem;
         }
 
-        .answer-btn:hover {
-            border-color: #FF9800;
-            background-color: #FFF3E0;
-            transform: translateX(5px);
+        .card ul, .card ol {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
         }
 
-        .answer-btn .letter {
-20:47
-display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            width: 36px;
-            height: 36px;
-            background-color: #03A9F4;
+        .card li {
+            margin-bottom: 0.5rem;
+        }
+
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .type-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-top: 4px solid var(--warning);
+        }
+
+        .type-card.physical { border-top-color: var(--danger); }
+        .type-card.verbal { border-top-color: var(--warning); }
+        .type-card.cyber { border-top-color: var(--primary); }
+
+        .type-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+            color: var(--dark);
+        }
+
+        .type-card .examples {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .type-card .examples strong {
+            color: var(--danger);
+        }
+
+        .steps {
+            counter-reset: step;
+        }
+
+        .step {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
             color: white;
             border-radius: 50%;
-            font-weight: 900;
-            font-size: 1em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
             flex-shrink: 0;
         }
 
-        .answer-btn.correct {
-            border-color: #4CAF50;
-            background-color: #E8F5E9;
-            color: #2E7D32;
+        .step-content {
+            flex: 1;
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
         }
 
-        .answer-btn.correct .letter {
-            background-color: #4CAF50;
+        .step-content h4 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
         }
 
-        .answer-btn.wrong {
-            border-color: #F44336;
-            background-color: #FFEBEE;
-            color: #C62828;
+        .checklist {
+            list-style: none;
+            margin-left: 0 !important;
         }
 
-        .answer-btn.wrong .letter {
-            background-color: #F44336;
+        .checklist li {
+            padding-left: 2rem;
+            position: relative;
         }
 
-        .answer-btn.disabled {
-            pointer-events: none;
-            opacity: 0.7;
-        }
-
-        .feedback {
-            margin-top: 20px;
-            padding: 15px 20px;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 1.1em;
-            display: none;
-            animation: slideIn 0.3s ease;
-        }
-
-        .feedback.show {
-            display: block;
-        }
-
-        .feedback.correct-msg {
-            background-color: #E8F5E9;
-            color: #2E7D32;
-            border-left: 5px solid #4CAF50;
-        }
-
-        .feedback.wrong-msg {
-            background-color: #FFEBEE;
-            color: #C62828;
-            border-left: 5px solid #F44336;
-        }
-
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .next-btn {
-            margin-top: 20px;
-            padding: 15px 40px;
-            background-color: #FF9800;
-            color: white;
-            border: none;
-            border-radius: 30px;
-            font-size: 1.2em;
-            font-weight: 900;
-            font-family: 'Nunito', sans-serif;
-            cursor: pointer;
-            display: none;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(255,152,0,0.4);
-        }
-
-        .next-btn.show {
-            display: inline-block;
-        }
-
-        .next-btn:hover {
-            background-color: #F57C00;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255,152,0,0.5);
-        }
-
-        .results-screen {
-            display: none;
-            text-align: center;
-            padding: 40px 30px;
-            animation: fadeIn 0.6s ease;
-        }
-
-        .results-screen.active {
-            display: block;
-        }
-
-        .trophy {
-            font-size: 5em;
-            margin-bottom: 20px;
-            animation: bounce 1s ease infinite;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
-        }
-
-        .result-title {
-            font-size: 2em;
-            color: #FF9800;
-            font-weight: 900;
-            margin-bottom: 10px;
-        }
-
-        .result-score {
-            font-size: 4em;
-            color: #4CAF50;
-            font-weight: 900;
-            margin: 20px 0;
-        }
-
-        .result-message {
-            font-size: 1.3em;
-            color: #555;
-            margin-bottom: 30px;
-            line-height: 1.5;
-        }
-
-        .restart-btn {
-            padding: 18px 50px;
-            background-color: #03A9F4;
-            color: white;
-            border: none;
-            border-radius: 30px;
-            font-size: 1.2em;
-            font-weight: 900;
-            font-family: 'Nunito', sans-serif;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(3,169,244,0.4);
-        }
-
-        .restart-btn:hover {
-            background-color: #0288D1;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(3,169,244,0.5);
-        }
-20:47
-.stars {
-            margin: 20px 0;
-            font-size: 2.5em;
-        }
-
-        #confetti-canvas {
-            position: fixed;
-            top: 0;
+        .checklist li::before {
+            content: "☐";
+            position: absolute;
             left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1000;
+            color: var(--primary);
+            font-size: 1.2rem;
         }
 
-        .footer-info {
+        .footer {
+            background: var(--dark);
+            color: white;
             text-align: center;
-            padding: 20px;
-            background-color: #F5F5F5;
-            color: #888;
-            font-size: 0.9em;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer a {
+            color: #93c5fd;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.5rem; }
+            .nav { top: 100px; }
+            .nav-btn { padding: 0.5rem 1rem; font-size: 0.9rem; }
+            .types-grid { grid-template-columns: 1fr; }
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-red { background: #fee2e2; color: var(--danger); }
+        .badge-yellow { background: #fef3c7; color: #92400e; }
+        .badge-blue { background: #dbeafe; color: var(--primary); }
+        .badge-green { background: #dcfce7; color: var(--success); }
+
+        .highlight {
+            background: #fef3c7;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        blockquote {
+            border-left: 4px solid var(--primary);
+            padding-left: 1rem;
+            margin: 1rem 0;
+            font-style: italic;
+            color: #64748b;
         }
     </style>
 </head>
 <body>
-    <canvas id="confetti-canvas"></canvas>
-    
-    <div class="container">
-        <div class="header">
-            <h1>🦡  Дикий хорёк</h1>
-            <p class="subtitle">Интерактивный тест для юных хорьков!</p>
-        </div>
-        
-        <div class="progress-bar">
-            <div class="progress-fill" id="progressFill"></div>
-        </div>
-        
-        <div class="quiz-content" id="quizContent"></div>
-        
-        <div class="results-screen" id="resultsScreen">
-            <div class="trophy">🏆</div>
-            <div class="result-title">Тест завершён!</div>
-            <div class="stars" id="stars"></div>
-            <div class="result-score"><span id="scoreNum">0</span> / <span id="totalNum">7</span></div>
-            <div class="result-message" id="resultMessage"></div>
-            <button class="restart-btn" onclick="restartQuiz()">🔄  Пройти ещё раз</button>
-        </div>
-        
-        <div class="footer-info">
-            Лагерь «Дикий хорёк» — лучшее лето твоей жизни! 🌲 
-        </div>
+
+    <div class="emergency">
+        🚨 Экстренная помощь: Телефон доверия для детей, подростков и их родителей — <a href="tel:88002000122">8-800-2000-122</a> (бесплатно, круглосуточно, анонимно)
     </div>
 
-    <script>
-        const questions = [
-            {
-                question: "Как называется наш лагерь?",
-                answers: [
-                    { letter: "А", text: "«Дикая Белочка»", correct: false },
-                    { letter: "Б", text: "«Дикий Хорёк»", correct: true },
-                    { letter: "В", text: "«Дикие Ёжики»", correct: false },
-                    { letter: "Г", text: "«Дикие дети»", correct: false }
-                ]
-            },
-            {
-                question: "Где в лагере дети принимают пищу три раза в день?",
-                answers: [
-                    { letter: "А", text: "В спортзале", correct: false },
-                    { letter: "Б", text: "В медпункте", correct: false },
-                    { letter: "В", text: "В столовой", correct: true },
-                    { letter: "Г", text: "В душевой", correct: false }
-                ]
-            },
-            {
-                question: "Какой режимный момент в лагере наступает сразу после обеда?",
-                answers: [
-                    { letter: "А", text: "Тихий час", correct: true },
-                    { letter: "Б", text: "Спортивная площадка", correct: false },
-                    { letter: "В", text: "Кружки", correct: false },
-                    { letter: "Г", text: "Дискотека", correct: false }
-                ]
-            },
-            {
-                question: "Какой цвет имеет флаг нашего лагеря?",
-                answers: [
-                    { letter: "А", text: "Красно-синий", correct: false },
-                    { letter: "Б", text: "Зелёно-жёлтый", correct: false },
-                    { letter: "В", text: "Белый", correct: false },
-                    { letter: "Г", text: "Оранжевый", correct: true }
-                ]
-            },
-            {
-                question: "Куда нужно обращаться, если порезал палец или заболел живот?",
-                answers: [
-                    { letter: "А", text: "К директору", correct: false },
-                    { letter: "Б", text: "В медпункт", correct: true },
-                    { letter: "В", text: "К повару", correct: false },
-                    { letter: "Г", text: "К старшему вожатому", correct: false }
-                ]
-            },
-            {
-                question: "Сколько раз в день в лагере подаётся еда?",
-                answers: [
-20:47
-{ letter: "А", text: "2 раза", correct: false },
-                    { letter: "Б", text: "3 раза", correct: true },
-                    { letter: "В", text: "4 раза", correct: false },
-                    { letter: "Г", text: "5 раз", correct: false }
-                ]
-            },
-            {
-                question: "Как называется место, где проходят утреннюю зарядку и вечерние мероприятия?",
-                answers: [
-                    { letter: "А", text: "Спортплощадка / Площадка", correct: true },
-                    { letter: "Б", text: "Библиотека", correct: false },
-                    { letter: "В", text: "Компьютерный класс", correct: false },
-                    { letter: "Г", text: "Столовая", correct: false }
-                ]
-            }
-        ];
+    <header class="header">
+        <h1>СТОП Буллинг</h1>
+        <p>Понять. Распознать. Защитить ребёнка.</p>
+    </header>
 
-        let currentQuestion = 0;
-        let score = 0;
-        let answered = false;
+    <nav class="nav">
+        <div class="nav-container">
+            <button class="nav-btn active" onclick="showSection('children')">👦 Для детей</button>
+            <button class="nav-btn" onclick="showSection('parents')">👨‍👩‍👧 Для родителей</button>
+            <button class="nav-btn" onclick="showSection('teachers')">👩‍🏫 Для учителей</button>
+        </div>
+    </nav>
 
-        function initQuiz() {
-            const quizContent = document.getElementById('quizContent');
-            quizContent.innerHTML = '';
-            
-            questions.forEach((q, index) => {
-                const card = document.createElement('div');
-                card.className = `question-card ${index === 0 ? 'active' : ''}`;
-                card.id = `question-${index}`;
-                
-                let answersHTML = '';
-                q.answers.forEach((ans, ansIndex) => {
-                    answersHTML += `
-                        <button class="answer-btn" onclick="checkAnswer(${index}, ${ansIndex}, this)">
-                            <span class="letter">${ans.letter}</span>
-                            <span>${ans.text}</span>
-                        </button>
-                    `;
-                });
-                
-                card.innerHTML = `
-                    <div class="question-number">Вопрос ${index + 1} из ${questions.length}</div>
-                    <div class="question-text">${q.question}</div>
-                    <div class="answers">
-                        ${answersHTML}
+    <main class="container">
+
+        <!-- ДЕТИ -->
+        <section id="children" class="section active">
+            <h2 class="section-title">Если ты столкнулся с буллингом</h2>
+
+            <div class="card danger">
+                <h3>⚠️ Это буллинг, если:</h3>
+                <ul>
+                    <li>Кто-то <strong>регулярно</strong> и <strong>намеренно</strong> причиняет тебе вред</li>
+                    <li>Ты чувствуешь себя беспомощным и одиноким</li>
+                    <li>Это происходит не случайно, а систематически</li>
+                    <li>Тебя унижают при свидетелях или специально выставляют на посмешище</li>
+                </ul>
+            </div>
+
+            <h3 style="margin-bottom: 1rem;">Виды буллинга — как распознать</h3>
+            <div class="types-grid">
+                <div class="type-card verbal">
+                    <span class="badge badge-yellow">Вербальный</span>
+                    <h4>Слова, которые ранят</h4>
+                    <p>Оскорбления, угрозы, клички, насмешки, распускание сплетен, грубые шутки в твой адрес.</p>
+                    <div class="examples">
+                        <strong>Примеры:</strong> «Ты тупой», «Все ненавидят тебя», «Уйди отсюда, никому ты не нужен», постоянное передразнивание
                     </div>
-                    <div class="feedback" id="feedback-${index}"></div>
-                    <button class="next-btn" id="nextBtn-${index}" onclick="nextQuestion()">${index === questions.length - 1 ? '🎉  Узнать результат!' : 'Следующий вопрос →'}</button>
-                `;
-                
-                quizContent.appendChild(card);
+                </div>
+                <div class="type-card physical">
+                    <span class="badge badge-red">Физический</span>
+                    <h4>Телесные повреждения</h4>
+                    <p>Толчки, удары, пинки, щипки, отнимание или порча вещей, принуждение к действиям против воли.</p>
+                    <div class="examples">
+                        <strong>Примеры:</strong> Специально споткнуть в коридоре, выбросить рюкзак, отобрать телефон, заставить что-то сделать под угрозой
+                    </div>
+                </div>
+                <div class="type-card cyber">
+                    <span class="badge badge-blue">Кибербуллинг</span>
+                    <h4>Травля в интернете</h4>
+                    <p>Оскорбления в соцсетях, распространение личных фото/видео, создание фейковых страниц, игнорирование в чатах (моббинг).</p>
+                    <div class="examples">
+                        <strong>Примеры:</strong> Грубые комментарии под фото, создание группы для насмешек, угрозы в личных сообщениях, слив переписки
+                    </div>
+                </div>
+            </div>
+
+            <div class="card success">
+                <h3>✅ Что делать прямо сейчас</h3>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Не оставайся один</h4>
+                            <p>Расскажи <strong>обязательно</strong> взрослому, которому доверяешь: родителю, учителю, школьному психологу или доверенному родственнику. Это не слабость — это правильный шаг.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Не отвечай агрессией</h4>
+                            <p>Не пытайся «отомстить» и не унижай обидчика в ответ. Это может усугубить ситуацию и перевести вину на тебя. Сохраняй спокойствие и уходи.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Сохраняй доказательства</h4>
+                            <p>Делай скриншоты оскорбительных сообщений, записывай даты и время инцидентов. Покажи их взрослым — это поможет разобраться.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Блокируй и игнорируй в сети</h4>
+                            <p>В соцсетях: заблоки обидчика, не отвечай на провокации, сохрани переписку. Не удаляй сообщения — они могут понадобиться.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h4>Найди поддержку</h4>
+                            <p>Общайся с друзьями, которые тебя ценят. Занимайся любимым делом — спорт, творчество, хобби. Это помогает восстановить уверенность.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>💡 Помни</h3>
+                <blockquote>
+                    «Ты не виноват в том, что над тобой издеваются. Буллинг — это проблема обидчика, а не твоя. Просить о помощи — это сила, а не слабость.»
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- РОДИТЕЛИ -->
+        <section id="parents" class="section">
+            <h2 class="section-title">Если ваш ребёнок подвергается травле</h2>
+
+            <div class="card warning">
+                <h3>🔍 Признаки, на которые стоит обратить внимание</h3>
+                <ul class="checklist">
+                    <li>Ребёнок не хочет идти в школу/кружок/секцию</li>
+                    <li>Появились необъяснимые синяки, порванные вещи или пропадают личные вещи</li>
+                    <li>Резкие перепады настроения, агрессия или, наоборот, замкнутость</li>
+                    <li>Проблемы со сном, ночные кошмары, потеря аппетита</li>
+                    <li>Падение успеваемости, потеря интереса к хобби</li>
+                    <li>Ребёнок «зависает» в гаджетах, но выглядит расстроенным</li>
+                    <li>Просит денег или вещи «потерял» несколько раз</li>
+                    <li>Неожиданно удаляет аккаунты в соцсетях</li>
+                </ul>
+            </div>
+
+            <h3 style="margin-bottom: 1rem;">Виды буллинга — что распознать у ребёнка</h3>
+            <div class="types-grid">
+                <div class="type-card verbal">
+                    <span class="badge badge-yellow">Вербальный</span>
+                    <h4>Психологическое давление через слова</h4>
+                    <p>Постоянные насмешки, клички, угрозы, унижение интеллекта или внешности, публичное оскорбление, запугивание.</p>
+                    <div class="examples">
+                        <strong>Как заметить:</strong> Ребёнок повторяет оскорбительные клички дома, плачет после звонков, боится говорить вслух, говорит «все меня ненавидят»
+                    </div>
+                </div>
+                <div class="type-card physical">
+                    <span class="badge badge-red">Физический</span>
+                    <h4>Телесные посягательства</h4>
+                    <p>Удары, толчки, щипки, сплетение ног, отнимание вещей, порча имущества, шантаж физической расправой.</p>
+                    <div class="examples">
+                        <strong>Как заметить:</strong> Частые синяки «от падения», порванная одежда, сломанные вещи, ребёнок «забывает» вещи, боится оставаться один в раздевалке
+                    </div>
+                </div>
+                <div class="type-card cyber">
+                    <span class="badge badge-blue">Кибербуллинг</span>
+                    <h4>Травля в цифровой среде</h4>
+                    <p>Оскорбления в мессенджерах, создание враждебных чатов, слив личных данных, фото/видео без разрешения, фейковые аккаунты.</p>
+                    <div class="examples">
+                        <strong>Как заметить:</strong> Ребёнок прячет экран, выходит из комнаты, чтобы поговорить, удаляет приложения, получает много уведомлений ночью, выглядит подавленным после использования гаджетов
+                    </div>
+                </div>
+            </div>
+
+            <div class="card success">
+                <h3>✅ Алгоритм действий для родителей</h3>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Выслушайте без осуждения</h4>
+                            <p>Скажите: <span class="highlight">«Спасибо, что рассказал. Это не твоя вина. Мы разберёмся вместе»</span>. Не кричите, не обвиняйте в трусости и не заставляйте «дать сдачи».</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Зафиксируйте факты</h4>
+                            <p>Запишите даты, время, места, участников, свидетелей. Сделайте скриншоты переписок, фото повреждений. Это доказательная база.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Свяжитесь со школой</h4>
+                            <p>Напишите заявление классному руководителю и директору. Требуйте официального расследования по ФГОС и закону «Об образовании». Зафиксируйте ответ в письменном виде.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Защитите в цифровой среде</h4>
+                            <p>Вместе с ребёнком заблокируйте обидчиков, сохраните переписку. При угрозах — обратитесь в полицию (ст. 119 УК РФ — угрозы убийством или причинением вреда).</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h4>Обратитесь к специалисту</h4>
+                            <p>Школьный психолог, детский психолог, телефон доверия <a href="tel:88002000122">8-800-2000-122</a>. Не ждите, пока «само пройдёт» — травма накапливается.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>❌ Чего НЕ стоит делать</h3>
+                <ul>
+                    <li>Не говорите: «Сам разберись» или «Дай сдачи» — это усугубит ситуацию</li>
+                    <li>Не связывайтесь напрямую с родителями обидчика без посредника (школа/психолог)</li>
+                    <li>Не игнорируйте ситуацию, надеясь, что она «сама рассосётся»</li>
+                    <li>Не забирайте у ребёнка гаджеты как наказание — это отрежет от поддержки друзей</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- УЧИТЕЛЯ -->
+        <section id="teachers" class="section">
+            <h2 class="section-title">Методика работы учителя с буллингом</h2>
+
+            <div class="card warning">
+                <h3>📊 Статистика и важность</h3>
+                <p>По данным ЮНИСЕФ, каждый третий подросток в мире сталкивается с буллингом. В российских школах — каждый пятый. Учитель — ключевая фигура в предотвращении и пресечении травли. Бездействие педагога может привести к трагическим последствиям.</p>
+            </div>
+
+            <h3 style="margin-bottom: 1rem;">Виды буллинга — диагностика в классе</h3>
+            <div class="types-grid">
+                <div class="type-card verbal">
+                    <span class="badge badge-yellow">Вербальный</span>
+                    <h4>Скрытые и явные формы</h4>
+                    <p>Насмешки над внешностью/успеваемостью, клички, угрозы, сплетни, публичное унижение, ирония, «шутки» за счёт одного ученика.</p>
+                    <div class="examples">
+                        <strong>На что обратить внимание:</strong> Смеющаяся группа вокруг одного ученика, изменение поведения жертвы (молчание, плачь), слова «шутка» как прикрытие агрессии
+                    </div>
+                </div>
+                <div class="type-card physical">
+                    <span class="badge badge-red">Физический</span>
+                    <h4>Открытая и скрытая агрессия</h4>
+                    <p>Драки, толчки, «случайные» удары, порча вещей, вымогательство денег/еды, блокирование прохода, принуждение к действиям.</p>
+                    <div class="examples">
+                        <strong>На что обратить внимание:</strong> «Случайные» травмы, пропажа вещей, ученик постоянно один, группа окружает кого-то в углу, просьбы о переводе в другой класс
+                    </div>
+                </div>
+                <div class="type-card cyber">
+                    <span class="badge badge-blue">Кибербуллинг</span>
+                    <h4>Травля вне стен школы</h4>
+                    <p>Оскорбления в школьных чатах, слив фото/видео, фейковые аккаунты учителей/учеников, координация травли онлайн, угрозы в соцсетях.</p>
+                    <div class="examples">
+                        <strong>На что обратить внимание:</strong> Ученики смотрят на телефоны и смеются в сторону одноклассника, распространение интимных фото, фейковые страницы «от имени школы»
+                    </div>
+                </div>
+            </div>
+
+            <div class="card success">
+                <h3>✅ Алгоритм действий педагога</h3>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Немедленное вмешательство</h4>
+                            <p>При виде буллинга — <strong>остановите</strong>, разделите участников, обеспечьте безопасность жертвы. Не ждите, пока «сами разберутся». Публично осудите действие, но не личность обидчика.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Индивидуальные беседы</h4>
+                            <p>Отдельно поговорите с <strong>жертвой</strong> (поддержка, уточнение фактов), с <strong>обидчиком</strong> (выяснение мотивов, объяснение последствий), со <strong>свидетелями</strong> (почему не помогли, как помочь).</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Официальное оформление</h4>
+                            <p>Зафиксируйте инцидент в журнале, сообщите классному руководителю, психологу, администрации. При систематичности — заявление в полицию (ст. 116, 119 УК РФ).</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Работа с классом</h4>
+                            <p>Проведите классный час о буллинге, эмпатии, роли свидетеля. Сформируйте «культуру вмешательства» — когда большинство осуждает травлю, она прекращается.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h4>Долгосрочное наблюдение</h4>
+                            <p>Следите за динамикой. Буллинг часто уходит в подполье после вмешательства. Поддерживайте контакт с жертвой, работайте с агрессором через психолога.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🛡️ Профилактика: создайте безопасную среду</h3>
+                <ul>
+                    <li><strong>Правила класса:</strong> Совместно с учениками сформулируйте нормы уважительного общения</li>
+                    <li><strong>Роль свидетеля:</strong> Обучайте детей безопасному вмешательству: «Я не участвую в этом», «Пойдём отсюда», «Расскажем взрослому»</li>
+                    <li><strong>Разнообразие:</strong> Формируйте группы для проектов случайным образом, чтобы не закреплять иерархию</li>
+                    <li><strong>Обратная связь:</strong> Коробка доверия, анонимные опросы о климате в классе</li>
+                    <li><strong>Сотрудничество с родителями:</strong> Регулярные встречи, информирование без осуждения</li>
+                </ul>
+            </div>
+
+            <div class="card danger">
+                <h3>⛔ Критические ошибки педагога</h3>
+                <ul>
+                    <li>«Сами разберутся» — нет, дети не умеют без помощи взрослых</li>
+                    <li>«Это шутка» — шутка должна быть смешна всем, включая объект</li>
+                    <li>Публичное наказание обидчика — это дополнительная награда в глазах группы</li>
+                    <li>Примирение жертвы и обидчика лицом к лицу без подготовки — опасно для жертвы</li>
+                    <li>Игнорирование кибербуллинга как «не школьной проблемы» — это продолжение школьного буллинга</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>Этот сайт создан для информационной поддержки. В случае угрозы жизни — звоните <strong>112</strong></p>
+        <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+            Телефон доверия: <a href="tel:88002000122">8-800-2000-122</a> | 
+            Телефон экстренной психологической помощи МЧС: <a href="tel:88007750022">8-800-775-00-22</a>
+        </p>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
             });
             
-            updateProgress();
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-
-        function updateProgress() {
-            const percent = (currentQuestion / questions.length) * 100;
-            document.getElementById('progressFill').style.width = percent + '%';
-        }
-
-        function checkAnswer(qIndex, aIndex, btn) {
-            if (answered) return;
-            answered = true;
-            
-            const question = questions[qIndex];
-            const isCorrect = question.answers[aIndex].correct;
-            const feedback = document.getElementById(`feedback-${qIndex}`);
-            const nextBtn = document.getElementById(`nextBtn-${qIndex}`);
-            
-            const allBtns = document.querySelectorAll(`#question-${qIndex} .answer-btn`);
-            allBtns.forEach(b => b.classList.add('disabled'));
-            
-            if (isCorrect) {
-                btn.classList.add('correct');
-                feedback.className = 'feedback correct-msg show';
-                feedback.innerHTML = '✅ Правильно! Отлично знаешь лагерь!';
-                score++;
-            } else {
-                btn.classList.add('wrong');
-                feedback.className = 'feedback wrong-msg show';
-                feedback.innerHTML = '❌ Неправильно. Правильный ответ выделен зелёным!';
-                
-                allBtns.forEach((b, i) => {
-                    if (question.answers[i].correct) {
-                        b.classList.add('correct');
-                    }
-                });
-            }
-            
-            nextBtn.classList.add('show');
-        }
-20:47
-function nextQuestion() {
-            document.getElementById(`question-${currentQuestion}`).classList.remove('active');
-            currentQuestion++;
-            
-            if (currentQuestion >= questions.length) {
-                showResults();
-            } else {
-                document.getElementById(`question-${currentQuestion}`).classList.add('active');
-                answered = false;
-                updateProgress();
-            }
-        }
-
-        function showResults() {
-            updateProgress();
-            document.getElementById('quizContent').style.display = 'none';
-            document.getElementById('resultsScreen').classList.add('active');
-            
-            document.getElementById('scoreNum').textContent = score;
-            document.getElementById('totalNum').textContent = questions.length;
-            
-            const percentage = (score / questions.length) * 100;
-            let stars = '';
-            let message = '';
-            
-            if (percentage === 100) {
-                stars = '⭐⭐⭐';
-                message = 'Великолепно! Ты настоящий эксперт лагеря «Дикий хорёк»! 🦡 🎉 ';
-                startConfetti();
-            } else if (percentage >= 70) {
-                stars = '⭐⭐';
-                message = 'Отличный результат! Ты хорошо знаешь свой лагерь! 👍';
-                startConfetti();
-            } else if (percentage >= 40) {
-                stars = '⭐';
-                message = 'Неплохо, но есть к чему стремиться! Попробуй ещё раз! 💪 ';
-            } else {
-                stars = '💭 ';
-                message = 'Похоже, тебе стоит побольше узнать о лагере! Попробуй снова! 🌲 ';
-            }
-            
-            document.getElementById('stars').textContent = stars;
-            document.getElementById('resultMessage').textContent = message;
-        }
-
-        function restartQuiz() {
-            currentQuestion = 0;
-            score = 0;
-            answered = false;
-            document.getElementById('quizContent').style.display = 'block';
-            document.getElementById('resultsScreen').classList.remove('active');
-            initQuiz();
-            stopConfetti();
-        }
-
-        let confettiActive = false;
-        let animationId = null;
-        
-        function startConfetti() {
-            confettiActive = true;
-            const canvas = document.getElementById('confetti-canvas');
-            const ctx = canvas.getContext('2d');
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            
-            const colors = ['#FF9800', '#4CAF50', '#03A9F4', '#FFEB3B', '#E91E63', '#9C27B0'];
-            const particles = [];
-            
-            for (let i = 0; i < 150; i++) {
-                particles.push({
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * canvas.height - canvas.height,
-                    size: Math.random() * 10 + 5,
-                    color: colors[Math.floor(Math.random() * colors.length)],
-                    speed: Math.random() * 3 + 2,
-                    angle: Math.random() * 360,
-                    spin: Math.random() * 10 - 5
-                });
-            }
-            
-            function animate() {
-                if (!confettiActive) return;
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                
-                particles.forEach(p => {
-                    p.y += p.speed;
-                    p.angle += p.spin;
-                    
-                    if (p.y > canvas.height) {
-                        p.y = -20;
-                        p.x = Math.random() * canvas.width;
-                    }
-                    
-                    ctx.save();
-                    ctx.translate(p.x, p.y);
-                    ctx.rotate(p.angle * Math.PI / 180);
-                    ctx.fillStyle = p.color;
-                    ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
-20:47
-ctx.restore();
-                });
-                
-                animationId = requestAnimationFrame(animate);
-            }
-            
-            animate();
-        }
-        
-        function stopConfetti() {
-            confettiActive = false;
-            if (animationId) cancelAnimationFrame(animationId);
-            const canvas = document.getElementById('confetti-canvas');
-            const ctx = canvas.getContext('2d');
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
-        
-        window.addEventListener('resize', () => {
-            const canvas = document.getElementById('confetti-canvas');
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        });
-
-        initQuiz();
     </script>
+
 </body>
 </html>
